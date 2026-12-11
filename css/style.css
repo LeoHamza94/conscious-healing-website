@@ -2347,3 +2347,89 @@ h2, h3 { font-family: var(--font-subheading); letter-spacing: 0.5px; }
   .research-fields { grid-template-columns: 1fr; gap: 4px; }
   .research-fields dd { margin-bottom: 14px; }
 }
+
+/* ==========================================================================
+   Header menu: Tuner, social links, and log in/out behind one round button
+   ========================================================================== */
+.header-menu { position: relative; }
+
+.header-menu-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(13, 43, 107, 0.35);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.header-menu-toggle:hover,
+.header-menu-toggle[aria-expanded="true"] {
+  border-color: var(--gold);
+  background: #fff;
+}
+
+.header-menu-toggle span {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--navy);
+}
+
+.header-menu-panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 200;
+  min-width: 220px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  background: var(--cream);
+  border: 1px solid rgba(13, 43, 107, 0.12);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px rgba(13, 43, 107, 0.18);
+}
+
+.header-menu-panel[hidden] { display: none; }
+
+.header-social .header-menu-panel a {
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-family: var(--font-subheading);
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--navy);
+}
+
+.header-social .header-menu-panel a:hover { background: rgba(201, 168, 76, 0.16); }
+
+.header-social .header-menu-panel a svg,
+.header-social .header-menu-panel a img {
+  width: 28px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.header-social .header-menu-panel a.header-account-link {
+  margin-top: 6px;
+  border-top: 1px solid rgba(13, 43, 107, 0.12);
+  border-radius: 0 0 9px 9px;
+  /* line the label up with the ones above, which sit beside an icon */
+  padding-left: 54px;
+}
+
+@media (max-width: 760px) {
+  /* keep the menu button top-right beside the logo; the motto drops below */
+  .header-social { margin-left: auto; }
+  .header-top .brand-philosophy { order: 1; flex-basis: 100%; }
+}

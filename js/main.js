@@ -37,6 +37,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Round header button that opens Tuner, social links, and log in/out
+  const menuToggle = document.querySelector('.header-menu-toggle');
+  const menuPanel = document.querySelector('.header-menu-panel');
+
+  if (menuToggle && menuPanel) {
+    const setMenu = (open) => {
+      menuPanel.hidden = !open;
+      menuToggle.setAttribute('aria-expanded', String(open));
+    };
+
+    menuToggle.addEventListener('click', () => setMenu(menuPanel.hidden));
+
+    // Close after choosing an item, clicking elsewhere, or pressing Escape
+    menuPanel.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.header-menu')) setMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menuPanel.hidden) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+  }
+
   document.querySelectorAll('.framework-accordion-item').forEach((item) => {
     const toggle = item.querySelector('.framework-accordion-toggle');
     const panel = item.querySelector('.framework-accordion-panel');
