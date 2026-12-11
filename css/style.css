@@ -862,6 +862,27 @@ h2, h3 { font-family: var(--font-subheading); letter-spacing: 0.5px; }
   line-height: 1.6;
 }
 
+/* Outbound link to a separate company: same muted footer text, own line.
+   Flex keeps the logo and its text together when the text wraps. */
+.footer-outbound { margin-top: 14px; }
+
+.footer-outbound a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  transition: color var(--transition);
+}
+
+.footer-outbound a:hover { color: var(--gold); }
+
+.footer-outbound img { flex-shrink: 0; }
+
+.footer-outbound span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ---------- About page ---------- */
 .founder-section .container {
   display: grid;
