@@ -2434,11 +2434,10 @@ h2, h3 { font-family: var(--font-subheading); letter-spacing: 0.5px; }
   .header-top .brand-philosophy { order: 1; flex-basis: 100%; }
 }
 
-/* Wide screens: the header content is centred, so pull the menu (and cart) out
-   to the true right edge of the page. The 8px allows for the scrollbar. */
-@media (min-width: 761px) {
-  .header-top .header-social { margin-right: min(0px, calc((var(--max-width) - 100vw) / 2 + 8px)); }
-}
+/* Mirror the logo: the logo is 58px wide and the menu button 46px, so a 6px
+   inset puts the button's centre as far from the right of the header content
+   (above "Contact") as the logo's centre is from the left (above "Welcome Home"). */
+.header-top .header-social { margin-right: 6px; }
 
 /* Larger mixed-case labels in the menu, so they read like the Tuner dropdown */
 .header-social .header-menu-panel a {
